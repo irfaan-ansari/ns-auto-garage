@@ -47,6 +47,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "google-site-verification",
+        content: "AW2S-XIz3EHB2aEc_goVb8pfQWlfgrkyNPHxXoOayIY",
+      },
       { title: "NS Auto Garage | Car Repair & Maintenance" },
     ],
   }),
