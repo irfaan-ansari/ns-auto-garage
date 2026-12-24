@@ -1,0 +1,112 @@
+﻿@import "tailwindcss";
+@import "tw-animate-css";
+@source "../components";
+@source "../../../../apps/web/src";
+
+@theme inline {
+  --font-sans: "Manrope Variable", sans-serif;
+  --font-display: Anton, sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --color-background: var(--color-white);
+  --color-foreground: #191a1b;
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-neutral-950);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-neutral-950);
+  --color-primary: #c71930;
+  --color-highlight: #ff6770;
+  --color-highlight-soft: #ffb4b8;
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-neutral-100);
+  --color-secondary-foreground: var(--color-neutral-900);
+  --color-muted: var(--color-neutral-100);
+  --color-muted-foreground: var(--color-neutral-600);
+  --color-accent: #fff3f2;
+  --color-accent-foreground: #741425;
+  --color-destructive: var(--color-red-600);
+  --color-border: var(--color-neutral-200);
+  --color-input: var(--color-neutral-200);
+  --color-ring: #c71930;
+}
+
+button,
+[data-slot="button"],
+[role="button"] {
+  border-radius: 0;
+}
+
+.page-loader {
+  --loader-hold: 850ms;
+}
+
+.page-loader[data-pending="false"] {
+  animation: loader-exit 180ms ease-out var(--loader-hold) both;
+}
+
+@keyframes loader-exit {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader-track {
+    transform-origin: left;
+    animation: loader-fill var(--loader-hold) ease-in-out both;
+  }
+  .page-loader[data-pending="true"] .loader-track {
+    animation: loader-sweep 900ms ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader[data-pending="false"] {
+    display: none;
+  }
+}
+
+@keyframes loader-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loader-sweep {
+  from {
+    transform: translateX(-40%) scaleX(0.4);
+  }
+  to {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+@keyframes workshop-parallax {
+  from {
+    transform: translateY(-1.5rem);
+  }
+  to {
+    transform: translateY(1.5rem);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .workshop-map {
+      view-timeline-name: --workshop;
+    }
+
+    .workshop-map iframe {
+      animation: workshop-parallax linear both;
+      animation-timeline: --workshop;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}

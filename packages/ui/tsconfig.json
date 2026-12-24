@@ -1,0 +1,5 @@
+{
+  "extends": "../../apps/web/tsconfig.json",
+  "compilerOptions": { "paths": { "@workspace/ui/*": ["./src/*"] } },
+  "include": ["src"]
+}
