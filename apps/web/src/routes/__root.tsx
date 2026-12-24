@@ -54,6 +54,10 @@ export const Route = createRootRoute({
     <html lang="en" className="motion-safe:scroll-smooth">
       <head>
         <HeadContent />
+        <meta
+          name="google-site-verification"
+          content="AW2S-XIz3EHB2aEc_goVb8pfQWlfgrkyNPHxXoOayIY"
+        />
       </head>
       <body className="bg-background font-sans text-foreground antialiased **:border-border **:outline-ring/50">
         <PageLoader />
