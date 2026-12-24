@@ -1,16 +1,11 @@
 ﻿import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { nitro } from "nitro/vite";
-import react from "@vitejs/plugin-react";
-import tailwind from "@tailwindcss/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig({
-  optimizeDeps: { include: ["embla-carousel-react", "radix-ui"] },
-  plugins: [
-    tanstackStart(),
-    nitro({ preset: "vercel", output: { dir: "{{ rootDir }}/../../.vercel/output" } }),
-    react(),
-    tailwind(),
-  ],
+const config = defineConfig({
+  resolve: { tsconfigPaths: true },
+  plugins: [tailwindcss(), tanstackStart(), viteReact()],
 });
 
+export default config;
